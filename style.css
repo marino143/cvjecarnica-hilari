@@ -129,6 +129,11 @@ nav#nav a {
   position: relative;
   transition: color .2s var(--ease);
 }
+nav#nav a { white-space: nowrap; }
+@media (min-width: 769px) and (max-width: 1320px) {
+  #header nav#nav a { padding: 10px 7px; letter-spacing: .06em; font-size: 11.5px; }
+  .header-inner { gap: 14px; }
+}
 nav#nav a::after {
   content: '';
   position: absolute;
@@ -1780,3 +1785,12 @@ button.btn-rose {
   color: var(--gray);
 }
 .offer-note strong { color: var(--charcoal); font-weight: 600; }
+@media (min-width: 769px) and (max-width: 960px) {
+  #header .header-cta { display: none; }
+}
+#header .logo { flex-shrink: 0; }
+@media (min-width: 769px) and (max-width: 960px) {
+  #header nav#nav a { padding: 10px 5px; letter-spacing: .02em; font-size: 10.5px; }
+  #header .logo img { height: 38px; }
+  #header .lang-btn { padding: 4px 7px; }
+}
