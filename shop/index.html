@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#c9a0a0">
+  <title>Web shop | Cvjećarnica Hilari</title>
+  <meta name="description" content="Naručite bukete, flower boxove, grobne aranžmane i cvijeće u teglama uz dostavu po Zagrebu.">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="shop.css">
+</head>
+<body>
+  <a class="skip-link" href="#proizvodi">Preskoči na proizvode</a>
+  <div class="demo-ribbon" role="note">
+    <strong>Pregled (staging)</strong>
+    <span>Artikli su primjeri iz cjenika. Narudžbe se ne šalju i ništa se ne naplaćuje.</span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="../" aria-label="Cvjećarnica Hilari, početna"><img src="../images/logo.png" alt="Cvjećarnica Hilari"></a>
+    <nav class="main-nav" aria-label="Glavna navigacija">
+      <a href="#proizvodi">Ponuda</a>
+      <a href="#dostava">Dostava</a>
+      <a href="uvjeti.html">Uvjeti kupnje</a>
+    </nav>
+    <button class="cart-button" id="open-cart" type="button" aria-controls="cart-drawer" aria-expanded="false">
+      Košarica <span id="cart-count" aria-label="Broj proizvoda">0</span>
+    </button>
+  </header>
+
+  <main id="vrh">
+    <section class="catalog" id="proizvodi" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Web shop</p>
+          <h1 id="catalog-title">Naručite cvijeće online</h1>
+        </div>
+        <p>Plaćanje karticom. Narudžbe do 10 h dostavljamo isti dan po Zagrebu, bez točnog termina.</p>
+      </div>
+      <div class="category-tabs" role="tablist" aria-label="Kategorije" id="category-tabs"></div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="delivery-info" id="dostava" aria-labelledby="delivery-title">
+      <h2 id="delivery-title">Dostava i preuzimanje</h2>
+      <ul>
+        <li><strong>Grad Zagreb, uključujući Sesvete:</strong> 10 €</li>
+        <li><strong>Dugo Selo:</strong> 15 €</li>
+        <li><strong>Besplatna dostava</strong> za narudžbe od 50 €</li>
+        <li><strong>Preuzimanje u cvjećarni</strong> (Koledinečka 4, Dubrava): besplatno</li>
+        <li>Narudžbe do 10 h dostavljamo isti dan, bez točnog termina. Kasnije narudžbe idu sljedeći radni dan.</li>
+        <li>Nedjeljom i praznicima ne dostavljamo.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <img src="../images/logo.png" alt="Hilari">
+    <div>
+      <strong>Obrt za cvjećarsko-aranžerske usluge „Hilari”</strong>
+      <span>Koledinečka 4, 10000 Zagreb · OIB 68765701887 · <a href="tel:+38512992047">01/2992-047</a></span>
+    </div>
+    <a href="uvjeti.html">Uvjeti kupnje</a>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-labelledby="cart-title" aria-hidden="true">
+    <div class="drawer-header">
+      <div><p class="eyebrow">Vaš odabir</p><h2 id="cart-title">Košarica</h2></div>
+      <button class="icon-button" id="close-cart" type="button" aria-label="Zatvori košaricu">×</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-empty" id="cart-empty"><strong>Košarica je prazna.</strong><p>Dodajte buket, box ili aranžman iz ponude.</p></div>
+    <div class="cart-summary" id="cart-summary" hidden>
+      <div><span>Artikli</span><strong id="cart-total">0 €</strong></div>
+      <p class="form-note" id="free-hint"></p>
+      <button class="primary-action wide" id="open-checkout" type="button">Nastavi na narudžbu</button>
+    </div>
+  </aside>
+
+  <dialog class="checkout-dialog" id="checkout-dialog">
+    <form id="checkout-form">
+      <div class="dialog-heading">
+        <p class="eyebrow">Narudžba</p>
+        <h2>Podaci za narudžbu</h2>
+        <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Zatvori">×</button>
+      </div>
+      <div class="checkout-grid">
+        <label><span>Ime i prezime</span><input name="name" autocomplete="name" required></label>
+        <label><span>Telefon</span><input name="phone" type="tel" autocomplete="tel" required></label>
+        <label class="full"><span>E-mail (za potvrdu narudžbe)</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="full"><span>Način preuzimanja</span>
+          <select name="method" id="method">
+            <option value="zagreb">Dostava: Grad Zagreb (uklj. Sesvete), 10 €</option>
+            <option value="dugo-selo">Dostava: Dugo Selo, 15 €</option>
+            <option value="pickup">Preuzimanje u cvjećarni, besplatno</option>
+          </select>
+        </label>
+        <label class="full" id="address-field"><span>Adresa dostave</span><input name="address" autocomplete="street-address" required></label>
+        <label class="full" id="recipient-field"><span>Ime primatelja i telefon (ako nije naručitelj)</span><input name="recipient"></label>
+        <label class="full"><span id="date-label">Datum dostave</span><input name="date" id="date" type="date" required>
+          <small id="date-hint" class="form-note"></small></label>
+        <label class="full"><span>Poruka uz cvijeće (neobavezno)</span><textarea name="message" rows="3" maxlength="240"></textarea></label>
+      </div>
+      <dl class="order-totals">
+        <div><dt>Artikli</dt><dd id="sum-items"></dd></div>
+        <div><dt>Dostava</dt><dd id="sum-delivery"></dd></div>
+        <div class="grand"><dt>Ukupno za platiti</dt><dd id="sum-total"></dd></div>
+      </dl>
+      <label class="terms"><input type="checkbox" name="terms" required> Pročitao/la sam i prihvaćam <a href="uvjeti.html" target="_blank">uvjete kupnje</a>.</label>
+      <p class="form-note">Plaćanje karticom. Na stagingu se ništa ne naplaćuje ni ne šalje.</p>
+      <button class="primary-action wide" type="submit">Plati karticom</button>
+    </form>
+    <div class="order-success" id="order-success" hidden>
+      <p class="success-mark" aria-hidden="true">✓</p>
+      <h2>Ovdje bi kupac otišao na plaćanje karticom.</h2>
+      <p>Na pravom webu kupac se preusmjerava na Teya stranicu za plaćanje, a nakon uspješnog plaćanja narudžba stiže na info@cvjecarnica-hilari.hr. Na stagingu ništa nije poslano ni naplaćeno.</p>
+      <button class="primary-action" type="button" id="finish">U redu</button>
+    </div>
+  </dialog>
+
+  <script src="products.js"></script>
+  <script src="shop.js"></script>
+</body>
+</html>
